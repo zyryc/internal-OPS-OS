@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout">
+<body>
+<h2>Admin Panel</h2>
+
+<h4>Users</h4>
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Roles</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.name}"></td>
+        <td th:text="${user.email}"></td>
+        <td th:text="${user.roles}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h5>Add User</h5>
+<form th:action="@{/admin/user/add}" method="post">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <select name="role">
+        <option th:each="role : ${roles}" th:value="${role.name}" th:text="${role.name}"></option>
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">Add</button>
+</form>
+
+<h4>Request Types</h4>
+<ul>
+    <li th:each="type : ${requests}" th:text="${type.type}"></li>
+</ul>
+
+<h5>Add Request Type</h5>
+<form th:action="@{/admin/request/type/add}" method="post">
+    <input type="text" name="typeName" placeholder="Request Type Name" required>
+    <button type="submit" class="btn btn-primary btn-sm">Add</button>
+</form>
+
+</body>
+</html>

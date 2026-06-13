@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout">
+<body>
+<div class="container">
+    <h2>Submit Request</h2>
+    <form th:action="@{/requests/submit}" method="post">
+        <div class="mb-3">
+            <label for="type" class="form-label">Request Type</label>
+            <select class="form-select" name="type" id="type">
+                <option>Leave</option>
+                <option>Purchase</option>
+                <option>Access</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="dataJson" class="form-label">Details (JSON)</label>
+            <textarea class="form-control" id="dataJson" name="dataJson" rows="4">{}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+</body>
+</html>
